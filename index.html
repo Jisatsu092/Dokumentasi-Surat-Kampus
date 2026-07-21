@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistem Surat Akademik - Panduan Belajar Laravel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16181d; --ink-soft:#525862; --paper:#eff0ea; --card:#fdfdfb;
+  --rule:#c6c8bf; --rule-soft:#dcded5; --stamp:#5b3fa8; --stamp-tint:#ece5fb;
+  --code-bg:#1a1c22; --code-ink:#d7dae3;
+  --serif:"Source Serif 4",Georgia,serif;
+  --cond:"IBM Plex Sans Condensed",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:132px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16.5px;line-height:1.72;
+ background-image:linear-gradient(var(--rule-soft) 1px,transparent 1px);background-size:100% 34px;background-attachment:fixed}
+
+.kop{background:var(--paper);border-bottom:4px double var(--ink);position:sticky;top:0;z-index:40}
+.kop-top{max-width:1180px;margin:0 auto;padding:12px 24px 0;display:flex;align-items:baseline;gap:16px}
+.kop h1{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.14em;
+ font-size:clamp(14px,2.2vw,18px);margin:0}
+.kop .no{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);margin-left:auto;white-space:nowrap}
+.tabs{max-width:1180px;margin:0 auto;padding:8px 24px 0;display:flex;gap:4px;overflow-x:auto}
+.tab{font-family:var(--cond);background:none;border:0;border-bottom:3px solid transparent;cursor:pointer;
+ padding:8px 14px 9px;color:var(--ink-soft);display:flex;gap:8px;align-items:baseline;white-space:nowrap;
+ text-transform:uppercase;letter-spacing:.09em;font-size:12.5px;font-weight:600;transition:.15s}
+.tab .tab-n{font-family:var(--mono);font-size:10px;opacity:.5;letter-spacing:0}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--stamp);border-bottom-color:var(--stamp)}
+.tab.on .tab-n{opacity:1}
+.menu{display:none;font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-size:11px;
+ background:none;border:1px solid var(--ink);padding:4px 9px;cursor:pointer;color:var(--ink)}
+
+.shell{max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:250px 1fr;gap:56px;align-items:start}
+nav.toc{position:sticky;top:132px;padding:30px 0 60px;max-height:calc(100vh - 150px);overflow-y:auto}
+.toc-group{display:none}
+.toc-group.on{display:block}
+nav.toc .lbl{font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;
+ color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:7px;margin-bottom:12px;display:block}
+nav.toc a{display:flex;gap:10px;text-decoration:none;color:var(--ink-soft);font-family:var(--cond);
+ font-size:13.5px;line-height:1.35;padding:5px 8px 5px 10px;border-left:2px solid transparent;transition:.15s}
+nav.toc a .tn{font-family:var(--mono);font-size:10.5px;opacity:.55;padding-top:2px}
+nav.toc a:hover{color:var(--ink)}
+nav.toc a.on{color:var(--stamp);border-left-color:var(--stamp);font-weight:600}
+
+main{padding:30px 0 140px;min-width:0;max-width:800px}
+.panel{display:none}
+.panel.on{display:block}
+
+.hero{border-bottom:1px solid var(--rule);padding-bottom:26px}
+.hero .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--stamp);text-transform:uppercase}
+.hero h2{font-family:var(--cond);font-weight:700;font-size:clamp(28px,5vw,44px);line-height:1.06;
+ text-transform:uppercase;margin:12px 0 14px}
+.hero p{margin:0;max-width:58ch;color:var(--ink-soft)}
+
+.bab{padding-top:48px}
+.bab h2{font-family:var(--cond);text-transform:uppercase;font-weight:700;letter-spacing:.02em;
+ font-size:clamp(20px,3vw,26px);line-height:1.15;margin:0 0 20px;padding-bottom:11px;
+ border-bottom:3px double var(--ink);display:flex;gap:14px;align-items:baseline}
+.bab-num{font-family:var(--mono);font-size:13px;color:var(--stamp);font-weight:700}
+h3{font-family:var(--cond);text-transform:uppercase;letter-spacing:.08em;font-size:14px;margin:32px 0 10px}
+p{margin:0 0 15px}
+a{color:var(--stamp)}
+strong{font-weight:600}
+ul,ol{padding-left:22px;margin:0 0 16px}
+li{margin-bottom:6px}
+li::marker{color:var(--ink-soft);font-family:var(--mono);font-size:.85em}
+:not(pre)>code{font-family:var(--mono);font-size:.82em;background:var(--card);border:1px solid var(--rule-soft);
+ padding:1px 5px;border-radius:2px;word-break:break-word}
+
+.codeblock{position:relative;margin:0 0 20px;background:var(--code-bg);border-radius:3px;overflow:hidden}
+.codelang{position:absolute;top:0;right:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+ text-transform:uppercase;color:#7c828f;padding:6px 10px;user-select:none}
+pre{margin:0;padding:18px 20px;overflow-x:auto}
+pre code{font-family:var(--mono);font-size:12.8px;line-height:1.7;color:var(--code-ink);background:none;border:0;padding:0}
+.hljs-keyword,.hljs-meta{color:#c4a2ff}
+.hljs-string,.hljs-attr{color:#9fd18a}
+.hljs-title,.hljs-name{color:#8fc4f5}
+.hljs-comment{color:#6b7280;font-style:italic}
+.hljs-number,.hljs-literal{color:#f0b672}
+.hljs-variable,.hljs-template-variable{color:#e8dcff}
+.hljs-tag{color:#8fa8c9}
+
+.latihan{position:relative;border:1px solid var(--stamp);background:var(--stamp-tint);
+ padding:20px 22px 6px;margin:0 0 22px;border-radius:2px}
+.latihan-stamp{position:absolute;top:-11px;left:16px;background:var(--stamp);color:#fff;
+ font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:10px;
+ padding:3px 10px;transform:rotate(-1.2deg);box-shadow:1px 1px 0 rgba(91,63,168,.35)}
+.latihan p:first-of-type{margin-top:0}
+.latihan :not(pre)>code{background:#fff}
+
+.note{margin:0 0 20px;padding:2px 0 2px 18px;border-left:3px solid var(--rule);color:var(--ink-soft);font-size:15.5px}
+.note p{margin:0 0 8px}
+.note p:last-child{margin:0}
+
+table{width:100%;border-collapse:collapse;margin:0 0 22px;background:var(--card);font-size:14.5px}
+th{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;text-align:left;
+ border-bottom:2px solid var(--ink);padding:9px 12px}
+td{border-bottom:1px solid var(--rule-soft);padding:9px 12px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+
+li.check{list-style:none;display:flex;gap:10px;align-items:flex-start;margin-left:-22px}
+li.check input{margin-top:6px;accent-color:var(--stamp);width:15px;height:15px;flex:none}
+li.check input:checked+span{text-decoration:line-through;color:var(--ink-soft)}
+
+hr{border:0;border-top:1px solid var(--rule);margin:44px 0}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--stamp);outline-offset:3px}
+footer{border-top:4px double var(--ink);margin-top:70px;padding:22px 0 0;font-family:var(--mono);
+ font-size:11px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr;gap:0;padding:0 18px}
+  .menu{display:block}
+  html{scroll-padding-top:120px}
+  nav.toc{position:static;max-height:none;padding:16px 0;border-bottom:1px solid var(--rule);display:none}
+  nav.toc.open{display:block}
+  main{padding-top:22px}
+  .tabs{padding-bottom:2px}
+}
+</style>
+</head>
+<body>
+<header class="kop">
+  <div class="kop-top">
+    <h1>Sistem Surat Akademik</h1>
+    <button class="menu" id="menuBtn" aria-expanded="false">Daftar Isi</button>
+    <span class="no">Laravel 13 &middot; Blade &middot; MySQL</span>
+  </div>
+  <div class="tabs" id="tabs"><button class="tab" data-track="trek-0"><span class="tab-n">01</span><span class="tab-t">Level 1</span></button><button class="tab" data-track="trek-1"><span class="tab-n">02</span><span class="tab-t">Level 2</span></button><button class="tab" data-track="trek-2"><span class="tab-n">03</span><span class="tab-t">Git &amp; GitHub</span></button></div>
+</header>
+
+<div class="shell">
+  <nav class="toc" id="toc"><div class="toc-group" data-track="trek-0"><span class="lbl">Level 1</span><a href="#trek-0-bab-00" data-target="trek-0-bab-00"><span class="tn">00</span>Apa itu Laravel, dan apa yang mau kita bikin</a><a href="#trek-0-bab-01" data-target="trek-0-bab-01"><span class="tn">01</span>Install tools</a><a href="#trek-0-bab-02" data-target="trek-0-bab-02"><span class="tn">02</span>Bikin project pertama</a><a href="#trek-0-bab-03" data-target="trek-0-bab-03"><span class="tn">03</span>Route dan View</a><a href="#trek-0-bab-04" data-target="trek-0-bab-04"><span class="tn">04</span>Login dan register instan pakai Breeze</a><a href="#trek-0-bab-05" data-target="trek-0-bab-05"><span class="tn">05</span>Database dan migration</a><a href="#trek-0-bab-06" data-target="trek-0-bab-06"><span class="tn">06</span>Model</a><a href="#trek-0-bab-07" data-target="trek-0-bab-07"><span class="tn">07</span>Daftar jenis surat</a><a href="#trek-0-bab-08" data-target="trek-0-bab-08"><span class="tn">08</span>Controller dan form pengajuan</a><a href="#trek-0-bab-09" data-target="trek-0-bab-09"><span class="tn">09</span>View form pengajuan</a><a href="#trek-0-bab-10" data-target="trek-0-bab-10"><span class="tn">10</span>View daftar surat</a><a href="#trek-0-bab-11" data-target="trek-0-bab-11"><span class="tn">11</span>Menu navigasi</a><a href="#trek-0-bab-12" data-target="trek-0-bab-12"><span class="tn">12</span>Kalau error</a><a href="#trek-0-bab-13" data-target="trek-0-bab-13"><span class="tn">13</span>Checklist Level 1</a></div><div class="toc-group" data-track="trek-1"><span class="lbl">Level 2</span><a href="#trek-1-bab-01" data-target="trek-1-bab-01"><span class="tn">01</span>Apa yang ditambahin</a><a href="#trek-1-bab-02" data-target="trek-1-bab-02"><span class="tn">02</span>Jenis surat pindah ke database</a><a href="#trek-1-bab-03" data-target="trek-1-bab-03"><span class="tn">03</span>Seeder</a><a href="#trek-1-bab-04" data-target="trek-1-bab-04"><span class="tn">04</span>Role user</a><a href="#trek-1-bab-05" data-target="trek-1-bab-05"><span class="tn">05</span>Middleware</a><a href="#trek-1-bab-06" data-target="trek-1-bab-06"><span class="tn">06</span>Halaman admin</a><a href="#trek-1-bab-07" data-target="trek-1-bab-07"><span class="tn">07</span>Generate PDF</a><a href="#trek-1-bab-08" data-target="trek-1-bab-08"><span class="tn">08</span>Checklist Level 2</a><a href="#trek-1-bab-09" data-target="trek-1-bab-09"><span class="tn">09</span>Kalau masih kurang nantang</a></div><div class="toc-group" data-track="trek-2"><span class="lbl">Git &amp; GitHub</span><a href="#trek-2-bab-01" data-target="trek-2-bab-01"><span class="tn">01</span>Kenapa perlu Git</a><a href="#trek-2-bab-02" data-target="trek-2-bab-02"><span class="tn">02</span>Setelan awal</a><a href="#trek-2-bab-03" data-target="trek-2-bab-03"><span class="tn">03</span>Jangan sampai kepush</a><a href="#trek-2-bab-04" data-target="trek-2-bab-04"><span class="tn">04</span>Commit pertama</a><a href="#trek-2-bab-05" data-target="trek-2-bab-05"><span class="tn">05</span>Bikin repo di GitHub dan push</a><a href="#trek-2-bab-06" data-target="trek-2-bab-06"><span class="tn">06</span>Alur harian</a><a href="#trek-2-bab-07" data-target="trek-2-bab-07"><span class="tn">07</span>Branch</a><a href="#trek-2-bab-08" data-target="trek-2-bab-08"><span class="tn">08</span>Perintah darurat</a><a href="#trek-2-bab-09" data-target="trek-2-bab-09"><span class="tn">09</span>Habis clone dari GitHub</a></div></nav>
+  <main id="main"><div class="panel" data-track="trek-0"><div class="hero"><span class="eyebrow">Level 1 · Dasar</span><h2>Mulai dari nol</h2><p>Install tools, kenalan Route-Controller-Model-View, sampai form pengajuan surat yang beneran nyimpen ke database.</p></div><section id="trek-0-bab-00" class="bab"><h2><span class="bab-num">00</span><span>Apa itu Laravel, dan apa yang mau kita bikin</span></h2>
+<p>Laravel itu framework PHP. Anggap aja PHP polos itu bahan mentah, Laravel itu dapur yang udah lengkap: kompor, panci, pisau udah disiapin. Lo tinggal masak.</p>
+<p>Yang dibikin di Level 1: website buat mahasiswa ngajuin surat ke bagian akademik. Contoh suratnya: surat dispensasi, surat pengajuan judul Tugas Akhir, surat keterangan aktif kuliah, surat izin penelitian, surat permohonan magang.</p>
+<p>Level 1 fokus ke dasar dulu:</p>
+<div class="codeblock"><span class="codelang">plaintext</span><pre><code class="language-plaintext">User login -&gt; isi form pengajuan surat -&gt; data masuk database -&gt; muncul di daftar
+</code></pre></div>
+<p>Belum ada admin, belum ada approve, belum ada PDF. Itu semua di Level 2.</p>
+<p>Tiga istilah yang harus lo hafal duluan:</p>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Tugasnya</th>
+<th>Analogi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Route</td>
+<td>nentuin URL apa manggil apa</td>
+<td>alamat rumah</td>
+</tr>
+<tr>
+<td>Controller</td>
+<td>otak, ngatur logika</td>
+<td>resepsionis</td>
+</tr>
+<tr>
+<td>View</td>
+<td>tampilan yang dilihat user</td>
+<td>ruang tamu</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>wakil satu tabel database</td>
+<td>pegawai arsip</td>
+</tr>
+</tbody>
+</table>
+<p>Alurnya selalu: <strong>Route -&gt; Controller -&gt; Model -&gt; View</strong>. Sekali lo paham empat kotak ini, sisanya cuma variasi.</p>
+</section><section id="trek-0-bab-01" class="bab"><h2><span class="bab-num">01</span><span>Install tools</span></h2>
+<p>Install berurutan, jangan diloncat. Semua gratis.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Kegunaan</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laragon</td>
+<td>paket PHP + MySQL + Apache sekaligus</td>
+<td><a href="https://laragon.org/download/">laragon.org/download</a></td>
+</tr>
+<tr>
+<td>Composer</td>
+<td>pengunduh library PHP</td>
+<td><a href="https://getcomposer.org/download/">getcomposer.org/download</a></td>
+</tr>
+<tr>
+<td>Node.js LTS</td>
+<td>compile CSS dan JS</td>
+<td><a href="https://nodejs.org/en/download">nodejs.org/en/download</a></td>
+</tr>
+<tr>
+<td>Git for Windows</td>
+<td>version control + Git Bash</td>
+<td><a href="https://git-scm.com/downloads/win">git-scm.com/downloads/win</a></td>
+</tr>
+<tr>
+<td>VS Code</td>
+<td>editor kode</td>
+<td><a href="https://code.visualstudio.com/download">code.visualstudio.com/download</a></td>
+</tr>
+<tr>
+<td>Akun GitHub</td>
+<td>tempat nyimpen kode online</td>
+<td><a href="https://github.com/signup">github.com/signup</a></td>
+</tr>
+</tbody>
+</table>
+<p>Urutan install: Laragon dulu, terus Composer, terus Node, terus Git, terakhir VS Code.</p>
+<p>Waktu install Git for Windows, semua pilihan <strong>Next</strong> aja, kecuali satu: pas ditanya default editor, pilih <strong>Visual Studio Code</strong>. Git Bash otomatis ikut keinstall, itu terminal yang bakal kita pakai terus.</p>
+<p>Selesai install, buka <strong>Git Bash</strong> (klik kanan di desktop, pilih Open Git Bash Here) terus ketik satu-satu:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php -v
+composer -V
+node -v
+npm -v
+git --version
+</code></pre></div>
+<p>Kelima-limanya harus keluar nomor versi. Kalau ada yang bilang <code>command not found</code>, tutup Git Bash, buka lagi. Masih error? Berarti tool itu belum masuk PATH, install ulang dan centang opsi "Add to PATH".</p>
+<p>PHP harus versi <strong>8.3 ke atas</strong>. Kalau Laragon lo bawa PHP lama, download PHP baru dari <a href="https://windows.php.net/download/">windows.php.net/download</a> terus taro di folder <code>laragon/bin/php/</code>.</p>
+<p>Extension VS Code yang dipasang: <strong>Laravel Extension Pack</strong>, <strong>PHP Intelephense</strong>, <strong>Laravel Blade Snippets</strong>. Cari di tab Extensions (Ctrl+Shift+X).</p>
+</section><section id="trek-0-bab-02" class="bab"><h2><span class="bab-num">02</span><span>Bikin project pertama</span></h2>
+<p>Buka Git Bash, masuk ke folder tempat lo mau nyimpen project:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">cd /c/laragon/www
+composer create-project laravel/laravel surat-akademik
+cd surat-akademik
+</code></pre></div>
+<p>Tunggu, ini agak lama. Composer lagi download ratusan file.</p>
+<p>Kalau installer nanya starter kit, pilih <strong>None</strong>.</p>
+<p>Jalanin:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan serve
+</code></pre></div>
+<p>Buka <a href="http://127.0.0.1:8000">http://127.0.0.1:8000</a>. Muncul halaman welcome Laravel? Berarti sukses.</p>
+<p>Buka foldernya di VS Code: <code>code .</code> (titiknya jangan lupa).</p>
+<p>Folder yang bakal sering lo sentuh cuma ini:</p>
+<div class="codeblock"><span class="codelang">plaintext</span><pre><code class="language-plaintext">surat-akademik/
+├── app/Http/Controllers/    &lt;- otak aplikasi
+├── app/Models/              &lt;- wakil tabel database
+├── database/migrations/     &lt;- cetak biru tabel
+├── resources/views/         &lt;- tampilan (file .blade.php)
+├── routes/web.php           &lt;- daftar URL
+└── .env                     &lt;- setelan rahasia (password db, dll)
+</code></pre></div>
+<p>Sisanya abaikan dulu.</p>
+</section><section id="trek-0-bab-03" class="bab"><h2><span class="bab-num">03</span><span>Route dan View</span></h2>
+<p>Ini kotak paling gampang. Buka <code>routes/web.php</code>, tambahin:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">Route::get('/tentang', function () {
+    return view('pages.tentang.index');
+});
+</code></pre></div>
+<p>Artinya: kalau ada yang buka <code>/tentang</code>, tampilin file view <code>pages/tentang/index</code>.</p>
+<p>Semua halaman kita simpen di <code>resources/views/pages/&lt;namahalaman&gt;/</code>. Ini bukan aturan Laravel, ini kesepakatan kita biar rapi.</p>
+<p>Bikin file <code>resources/views/pages/tentang/index.blade.php</code>:</p>
+<div class="codeblock"><span class="codelang">xml</span><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Tentang&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Sistem Surat Akademik&lt;/h1&gt;
+    &lt;p&gt;Website buat ngajuin surat ke bagian akademik.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></div>
+<p>Buka <a href="http://127.0.0.1:8000/tentang">http://127.0.0.1:8000/tentang</a>. Jadi.</p>
+<p><code>.blade.php</code> itu HTML biasa plus bumbu. Bumbu yang paling sering dipakai:</p>
+<div class="codeblock"><span class="codelang">xml</span><pre><code class="language-xml">{{ $nama }}                      {{-- nampilin variabel --}}
+@if ($status === 'pending') ... @endif
+@foreach ($items as $item) ... @endforeach
+</code></pre></div>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin halaman <code>/bantuan</code> dengan cara yang sama. View-nya di <code>pages/bantuan/index.blade.php</code>.</p></div>
+</section><section id="trek-0-bab-04" class="bab"><h2><span class="bab-num">04</span><span>Login dan register instan pakai Breeze</span></h2>
+<p>Nulis sistem login dari nol itu ribet dan gampang bocor. Laravel udah nyediain paketnya, namanya Breeze.</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">composer require laravel/breeze --dev
+php artisan breeze:install blade
+</code></pre></div>
+<p>Pas ditanya testing framework, pilih <strong>Pest</strong>. Pas ditanya dark mode, pilih <strong>No</strong>.</p>
+<p>Terus:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">npm install
+npm run dev
+</code></pre></div>
+<p>Buka Git Bash <strong>kedua</strong> (jangan matiin yang tadi), jalanin <code>php artisan serve</code> di situ.</p>
+<p>Sekarang lo punya gratisan: halaman register, login, lupa password, edit profil, plus navbar. Coba daftar akun.</p>
+<blockquote class="note">
+<p>Kenapa dua terminal? <code>npm run dev</code> itu Vite, tugasnya compile CSS/JS tiap file berubah. <code>php artisan serve</code> itu server PHP-nya. Keduanya harus nyala bareng selama ngoding. Kalau tampilan tiba-tiba jadi polos tanpa warna, biasanya Vite-nya mati.</p>
+</blockquote>
+<p>Breeze juga ngasih layout siap pakai. Mulai sekarang view kita nggak nulis <code>&lt;html&gt;</code> lagi, tapi gini:</p>
+<div class="codeblock"><span class="codelang">xml</span><pre><code class="language-xml">&lt;x-app-layout&gt;
+    &lt;x-slot name="header"&gt;
+        &lt;h2 class="text-xl font-semibold text-gray-800"&gt;Judul Halaman&lt;/h2&gt;
+    &lt;/x-slot&gt;
+
+    &lt;div class="py-12"&gt;
+        isi halaman di sini
+    &lt;/div&gt;
+&lt;/x-app-layout&gt;
+</code></pre></div>
+</section><section id="trek-0-bab-05" class="bab"><h2><span class="bab-num">05</span><span>Database dan migration</span></h2>
+<p>Buka Laragon, klik <strong>Start All</strong>. Klik tombol <strong>Database</strong>, bikin database baru namanya <code>surat_akademik</code>.</p>
+<p>Edit file <code>.env</code>:</p>
+<div class="codeblock"><span class="codelang">ini</span><pre><code class="language-ini">DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=surat_akademik
+DB_USERNAME=root
+DB_PASSWORD=
+</code></pre></div>
+<p>Tes:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan migrate
+</code></pre></div>
+<p>Muncul daftar tabel yang dibikin? Berarti nyambung.</p>
+<p>Migration itu cetak biru tabel dalam bentuk kode. Kenapa nggak bikin tabel manual di phpMyAdmin? Karena kalau kodenya, temen lo tinggal <code>php artisan migrate</code> dan dapet struktur tabel yang persis sama.</p>
+<p>Bikin tabel buat pengajuan surat:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan make:model LetterRequest -m
+</code></pre></div>
+<p><code>-m</code> artinya sekalian bikin migration-nya. Buka file baru di <code>database/migrations/</code>, isi bagian <code>up()</code>:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">public function up(): void
+{
+    Schema::create('letter_requests', function (Blueprint $table) {
+        $table-&gt;id();
+        $table-&gt;foreignId('user_id')-&gt;constrained()-&gt;cascadeOnDelete();
+        $table-&gt;string('type');
+        $table-&gt;text('purpose');
+        $table-&gt;date('start_date')-&gt;nullable();
+        $table-&gt;date('end_date')-&gt;nullable();
+        $table-&gt;string('status')-&gt;default('pending');
+        $table-&gt;timestamps();
+    });
+}
+</code></pre></div>
+<p>Jalanin <code>php artisan migrate</code> lagi. Cek di phpMyAdmin, tabelnya udah ada.</p>
+<p>Arti kolomnya:</p>
+<ul>
+<li><code>id()</code> nomor urut otomatis</li>
+<li><code>foreignId('user_id')</code> nyambungin ke tabel users, jadi tau surat ini punya siapa</li>
+<li><code>nullable()</code> boleh kosong</li>
+<li><code>default('pending')</code> kalau nggak diisi, otomatis "pending"</li>
+<li><code>timestamps()</code> bikin kolom <code>created_at</code> dan <code>updated_at</code> otomatis</li>
+</ul>
+<blockquote class="note">
+<p>Nama kolom database pakai <code>snake_case</code> (huruf kecil, pisah underscore). Ini wajib, karena Laravel nyarinya format itu.</p>
+</blockquote>
+</section><section id="trek-0-bab-06" class="bab"><h2><span class="bab-num">06</span><span>Model</span></h2>
+<p>Model itu wakil satu tabel. Satu tabel, satu model. Nama tabel jamak (<code>letter_requests</code>), nama model tunggal (<code>LetterRequest</code>).</p>
+<p><code>app/Models/LetterRequest.php</code>:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">&lt;?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class LetterRequest extends Model
+{
+    protected $fillable = [
+        'user_id', 'type', 'purpose', 'start_date', 'end_date', 'status',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'start_date' =&gt; 'date',
+            'end_date' =&gt; 'date',
+        ];
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this-&gt;belongsTo(User::class);
+    }
+}
+</code></pre></div>
+<p><code>$fillable</code> itu daftar kolom yang boleh diisi dari form. Kalau lupa masukin satu kolom ke sini, datanya bakal diem-diem nggak kesimpen. Ini error paling sering buat pemula.</p>
+<p>Tambahin relasi kebalikannya di <code>app/Models/User.php</code>, di dalam class:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">public function letterRequests(): \Illuminate\Database\Eloquent\Relations\HasMany
+{
+    return $this-&gt;hasMany(LetterRequest::class);
+}
+</code></pre></div>
+<p>Sekarang lo bisa nulis <code>$user-&gt;letterRequests</code> buat ambil semua surat punya user itu. Nggak perlu nulis SQL sama sekali.</p>
+</section><section id="trek-0-bab-07" class="bab"><h2><span class="bab-num">07</span><span>Daftar jenis surat</span></h2>
+<p>Di Level 1, jenis surat kita simpen di file config aja, belum di database.</p>
+<p>Bikin file baru <code>config/letters.php</code>:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">&lt;?php
+
+return [
+    'types' =&gt; [
+        'dispensasi' =&gt; 'Surat Dispensasi',
+        'judul-ta' =&gt; 'Surat Pengajuan Judul Tugas Akhir',
+        'aktif-kuliah' =&gt; 'Surat Keterangan Aktif Kuliah',
+        'izin-penelitian' =&gt; 'Surat Izin Penelitian',
+        'magang' =&gt; 'Surat Permohonan Magang',
+    ],
+];
+</code></pre></div>
+<p>Manggilnya dari mana aja: <code>config('letters.types')</code>.</p>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - tambahin 3 jenis surat lagi ke daftar itu. Contoh: surat keterangan lulus, surat rekomendasi beasiswa, surat pengantar kunjungan industri.</p></div>
+</section><section id="trek-0-bab-08" class="bab"><h2><span class="bab-num">08</span><span>Controller dan form pengajuan</span></h2>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan make:controller LetterRequestController
+</code></pre></div>
+<p>Isi <code>app/Http/Controllers/LetterRequestController.php</code> lengkap:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Models\LetterRequest;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class LetterRequestController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $requests = $request-&gt;user()-&gt;letterRequests()-&gt;latest()-&gt;paginate(10);
+
+        return view('pages.surat.index', compact('requests'));
+    }
+
+    public function create(): View
+    {
+        return view('pages.surat.create', ['types' =&gt; config('letters.types')]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $data = $request-&gt;validate([
+            'type' =&gt; ['required', 'in:' . implode(',', array_keys(config('letters.types')))],
+            'purpose' =&gt; ['required', 'string', 'min:10', 'max:500'],
+            'start_date' =&gt; ['nullable', 'date', 'after_or_equal:today'],
+            'end_date' =&gt; ['nullable', 'date', 'after_or_equal:start_date'],
+        ]);
+
+        $request-&gt;user()-&gt;letterRequests()-&gt;create($data);
+
+        return to_route('surat.index')-&gt;with('success', 'Pengajuan berhasil dikirim.');
+    }
+
+    public function show(LetterRequest $surat): View
+    {
+        abort_unless($surat-&gt;user_id === request()-&gt;user()-&gt;id, 403);
+
+        return view('pages.surat.show', ['letterRequest' =&gt; $surat]);
+    }
+}
+</code></pre></div>
+<p>Tiga hal penting di situ:</p>
+<ul>
+<li><code>$request-&gt;validate()</code> mastiin data yang masuk bener. Kalau salah, user otomatis dibalikin ke form dengan pesan error. Nggak perlu nulis if-else.</li>
+<li><code>$request-&gt;user()-&gt;letterRequests()-&gt;create()</code> otomatis ngisi <code>user_id</code>. Aman, user nggak bisa ngaku-ngaku jadi orang lain.</li>
+<li><code>abort_unless(...)</code> nolak akses kalau surat itu bukan punya dia. Tanpa baris ini, siapa pun bisa ngintip surat orang cuma dengan ganti angka di URL.</li>
+</ul>
+<p>Daftarin route-nya di <code>routes/web.php</code>:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">use App\Http\Controllers\LetterRequestController;
+
+Route::middleware('auth')-&gt;group(function () {
+    Route::resource('surat', LetterRequestController::class)-&gt;only(['index', 'create', 'store', 'show']);
+});
+</code></pre></div>
+<p><code>Route::resource</code> sekali tulis bikin banyak URL sekaligus. Cek pakai:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan route:list
+</code></pre></div>
+<p><code>middleware('auth')</code> artinya harus login dulu. Belum login, otomatis dilempar ke halaman login.</p>
+</section><section id="trek-0-bab-09" class="bab"><h2><span class="bab-num">09</span><span>View form pengajuan</span></h2>
+<p><code>resources/views/pages/surat/create.blade.php</code>:</p>
+<div class="codeblock"><span class="codelang">xml</span><pre><code class="language-xml">&lt;x-app-layout&gt;
+    &lt;x-slot name="header"&gt;
+        &lt;h2 class="text-xl font-semibold text-gray-800"&gt;Ajukan Surat&lt;/h2&gt;
+    &lt;/x-slot&gt;
+
+    &lt;div class="py-12"&gt;
+        &lt;div class="mx-auto max-w-3xl sm:px-6 lg:px-8"&gt;
+            &lt;div class="bg-white p-6 shadow-sm sm:rounded-lg"&gt;
+                &lt;form method="POST" action="{{ route('surat.store') }}" class="space-y-6"&gt;
+                    @csrf
+
+                    &lt;div&gt;
+                        &lt;x-input-label for="type" value="Jenis Surat" /&gt;
+                        &lt;select id="type" name="type" class="mt-1 block w-full rounded-md border-gray-300"&gt;
+                            &lt;option value=""&gt;-- Pilih --&lt;/option&gt;
+                            @foreach ($types as $key =&gt; $label)
+                                &lt;option value="{{ $key }}" @selected(old('type') === $key)&gt;{{ $label }}&lt;/option&gt;
+                            @endforeach
+                        &lt;/select&gt;
+                        &lt;x-input-error :messages="$errors-&gt;get('type')" class="mt-2" /&gt;
+                    &lt;/div&gt;
+
+                    &lt;div&gt;
+                        &lt;x-input-label for="purpose" value="Keperluan" /&gt;
+                        &lt;textarea id="purpose" name="purpose" rows="3"
+                            class="mt-1 block w-full rounded-md border-gray-300"&gt;{{ old('purpose') }}&lt;/textarea&gt;
+                        &lt;x-input-error :messages="$errors-&gt;get('purpose')" class="mt-2" /&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="grid grid-cols-2 gap-4"&gt;
+                        &lt;div&gt;
+                            &lt;x-input-label for="start_date" value="Tanggal Mulai" /&gt;
+                            &lt;x-text-input id="start_date" name="start_date" type="date"
+                                class="mt-1 block w-full" :value="old('start_date')" /&gt;
+                            &lt;x-input-error :messages="$errors-&gt;get('start_date')" class="mt-2" /&gt;
+                        &lt;/div&gt;
+                        &lt;div&gt;
+                            &lt;x-input-label for="end_date" value="Tanggal Selesai" /&gt;
+                            &lt;x-text-input id="end_date" name="end_date" type="date"
+                                class="mt-1 block w-full" :value="old('end_date')" /&gt;
+                            &lt;x-input-error :messages="$errors-&gt;get('end_date')" class="mt-2" /&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="flex justify-end gap-3"&gt;
+                        &lt;a href="{{ route('surat.index') }}" class="px-4 py-2 text-sm text-gray-600"&gt;Batal&lt;/a&gt;
+                        &lt;x-primary-button&gt;Kirim Pengajuan&lt;/x-primary-button&gt;
+                    &lt;/div&gt;
+                &lt;/form&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/x-app-layout&gt;
+</code></pre></div>
+<p>Yang wajib dipahami:</p>
+<ul>
+<li><code>@csrf</code> itu token keamanan. Tiap form POST harus punya ini, kalau nggak Laravel nolak dengan error 419.</li>
+<li><code>old('type')</code> nampilin lagi isian sebelumnya kalau validasi gagal, biar user nggak ngetik ulang dari awal.</li>
+<li><code>x-input-label</code>, <code>x-text-input</code>, <code>x-input-error</code>, <code>x-primary-button</code> itu komponen bawaan Breeze, filenya ada di <code>resources/views/components/</code>.</li>
+</ul>
+</section><section id="trek-0-bab-10" class="bab"><h2><span class="bab-num">10</span><span>View daftar surat</span></h2>
+<p><code>resources/views/pages/surat/index.blade.php</code>:</p>
+<div class="codeblock"><span class="codelang">xml</span><pre><code class="language-xml">&lt;x-app-layout&gt;
+    &lt;x-slot name="header"&gt;
+        &lt;div class="flex items-center justify-between"&gt;
+            &lt;h2 class="text-xl font-semibold text-gray-800"&gt;Surat Saya&lt;/h2&gt;
+            &lt;a href="{{ route('surat.create') }}" class="rounded-md bg-gray-800 px-4 py-2 text-sm text-white"&gt;
+                Ajukan Surat
+            &lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/x-slot&gt;
+
+    &lt;div class="py-12"&gt;
+        &lt;div class="mx-auto max-w-7xl sm:px-6 lg:px-8"&gt;
+            @if (session('success'))
+                &lt;div class="mb-4 rounded-md bg-green-100 p-4 text-green-800"&gt;{{ session('success') }}&lt;/div&gt;
+            @endif
+
+            &lt;div class="overflow-hidden bg-white shadow-sm sm:rounded-lg"&gt;
+                &lt;table class="w-full text-left text-sm"&gt;
+                    &lt;thead class="bg-gray-50 text-gray-600"&gt;
+                        &lt;tr&gt;
+                            &lt;th class="px-6 py-3"&gt;Jenis Surat&lt;/th&gt;
+                            &lt;th class="px-6 py-3"&gt;Keperluan&lt;/th&gt;
+                            &lt;th class="px-6 py-3"&gt;Tanggal&lt;/th&gt;
+                            &lt;th class="px-6 py-3"&gt;Status&lt;/th&gt;
+                            &lt;th class="px-6 py-3"&gt;&lt;/th&gt;
+                        &lt;/tr&gt;
+                    &lt;/thead&gt;
+                    &lt;tbody class="divide-y"&gt;
+                        @forelse ($requests as $letterRequest)
+                            &lt;tr&gt;
+                                &lt;td class="px-6 py-4"&gt;{{ config('letters.types')[$letterRequest-&gt;type] }}&lt;/td&gt;
+                                &lt;td class="px-6 py-4"&gt;{{ Str::limit($letterRequest-&gt;purpose, 40) }}&lt;/td&gt;
+                                &lt;td class="px-6 py-4"&gt;{{ $letterRequest-&gt;created_at-&gt;format('d/m/Y') }}&lt;/td&gt;
+                                &lt;td class="px-6 py-4"&gt;{{ ucfirst($letterRequest-&gt;status) }}&lt;/td&gt;
+                                &lt;td class="px-6 py-4"&gt;
+                                    &lt;a href="{{ route('surat.show', $letterRequest) }}" class="text-blue-600"&gt;Detail&lt;/a&gt;
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                        @empty
+                            &lt;tr&gt;
+                                &lt;td colspan="5" class="px-6 py-8 text-center text-gray-500"&gt;Belum ada pengajuan.&lt;/td&gt;
+                            &lt;/tr&gt;
+                        @endforelse
+                    &lt;/tbody&gt;
+                &lt;/table&gt;
+            &lt;/div&gt;
+
+            &lt;div class="mt-4"&gt;{{ $requests-&gt;links() }}&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/x-app-layout&gt;
+</code></pre></div>
+<p><code>@forelse ... @empty ... @endforelse</code> itu foreach yang punya cadangan kalau datanya kosong.</p>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin sendiri <code>pages/surat/show.blade.php</code>. Contek pola di atas. Tampilkan: jenis surat, keperluan, tanggal mulai, tanggal selesai, status, dan tanggal pengajuan. Kasih tombol Kembali ke <code>route('surat.index')</code>.</p></div>
+</section><section id="trek-0-bab-11" class="bab"><h2><span class="bab-num">11</span><span>Menu navigasi</span></h2>
+<p>Breeze udah bikin navbar di <code>resources/views/layouts/navigation.blade.php</code>. Buka file itu, cari bagian <code>&lt;x-nav-link&gt;</code> yang isinya Dashboard.</p>
+<p>Ini contoh <strong>satu</strong> menu, cuma ini yang dikasih:</p>
+<div class="codeblock"><span class="codelang">xml</span><pre><code class="language-xml">&lt;x-nav-link :href="route('surat.index')" :active="request()-&gt;routeIs('surat.*')"&gt;
+    Surat Saya
+&lt;/x-nav-link&gt;
+</code></pre></div>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - tambahin sendiri di file yang sama:</p><ul>
+<li>Menu "Ajukan Surat" yang ngarah ke <code>route('surat.create')</code></li>
+<li>Salin dua menu tadi ke bagian bawah file, yang pakai tag <code>&lt;x-responsive-nav-link&gt;</code>. Breeze punya dua navbar: satu buat layar lebar, satu buat HP. Kalau lo cuma isi yang atas, di HP menunya nggak muncul.</li>
+</ul></div>
+
+</section><section id="trek-0-bab-12" class="bab"><h2><span class="bab-num">12</span><span>Kalau error</span></h2>
+<p>Baca <strong>baris pertama</strong> pesan error, bukan tumpukan panjang di bawahnya. Hampir semua error pemula ada di tabel ini.</p>
+<table>
+<thead>
+<tr>
+<th>Pesan error</th>
+<th>Artinya</th>
+<th>Cara benerin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>View [pages.surat.index] not found</code></td>
+<td>file blade nggak ketemu</td>
+<td>cek nama folder dan ekstensi <code>.blade.php</code></td>
+</tr>
+<tr>
+<td><code>Route [surat.store] not defined</code></td>
+<td>route belum didaftarin</td>
+<td>jalanin <code>php artisan route:list</code></td>
+</tr>
+<tr>
+<td><code>419 Page Expired</code></td>
+<td>lupa <code>@csrf</code> di form</td>
+<td>tambahin <code>@csrf</code></td>
+</tr>
+<tr>
+<td><code>Add [purpose] to fillable property</code></td>
+<td>kolom nggak ada di <code>$fillable</code></td>
+<td>tambahin di model</td>
+</tr>
+<tr>
+<td><code>SQLSTATE... Unknown column</code></td>
+<td>migration belum dijalanin</td>
+<td><code>php artisan migrate</code></td>
+</tr>
+<tr>
+<td>Tampilan polos tanpa warna</td>
+<td>Vite mati</td>
+<td>jalanin <code>npm run dev</code></td>
+</tr>
+<tr>
+<td><code>Attempt to read property on null</code></td>
+<td>data yang dicari nggak ada</td>
+<td>cek relasi dan isi database</td>
+</tr>
+</tbody>
+</table>
+<p>Kalau mentok, hapus cache:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan optimize:clear
+</code></pre></div>
+</section><section id="trek-0-bab-13" class="bab"><h2><span class="bab-num">13</span><span>Checklist Level 1</span></h2>
+<ul>
+<li class="check"><input type="checkbox"/><span>Semua tools keinstall, php -v sampai git --version keluar semua</span></li>
+<li class="check"><input type="checkbox"/><span>Project jalan di 127.0.0.1:8000</span></li>
+<li class="check"><input type="checkbox"/><span>Halaman /tentang dan /bantuan jadi</span></li>
+<li class="check"><input type="checkbox"/><span>Breeze keinstall, bisa register dan login</span></li>
+<li class="check"><input type="checkbox"/><span>Database nyambung, php artisan migrate sukses</span></li>
+<li class="check"><input type="checkbox"/><span>Model LetterRequest + relasi di User</span></li>
+<li class="check"><input type="checkbox"/><span>config/letters.php isi 8 jenis surat</span></li>
+<li class="check"><input type="checkbox"/><span>Controller + route surat jalan</span></li>
+<li class="check"><input type="checkbox"/><span>Form pengajuan bisa nyimpen data</span></li>
+<li class="check"><input type="checkbox"/><span>Daftar surat muncul</span></li>
+<li class="check"><input type="checkbox"/><span>Halaman detail surat dibikin sendiri</span></li>
+<li class="check"><input type="checkbox"/><span>Menu navigasi lengkap, desktop dan HP</span></li>
+</ul>
+<p>Kelar semua? Lanjut Level 2.</p>
+</section><footer><span>Bagian ini selesai.</span><span>Juli 2026</span></footer></div><div class="panel" data-track="trek-1"><div class="hero"><span class="eyebrow">Level 2 · Lanjutan</span><h2>Sistemnya jadi kepakai</h2><p>Seeder, role user, middleware admin, alur approve, dan surat keluar jadi PDF bernomor otomatis.</p></div><section id="trek-1-bab-01" class="bab"><h2><span class="bab-num">01</span><span>Apa yang ditambahin</span></h2>
+<p>Level 1 udah bisa nyimpen pengajuan. Sekarang kita bikin sistemnya beneran kepakai:</p>
+<div class="codeblock"><span class="codelang">plaintext</span><pre><code class="language-plaintext">Mahasiswa ngajuin -&gt; Admin lihat daftar -&gt; Approve/Reject
+                                             |
+                                   Approved -&gt; nomor surat otomatis -&gt; PDF
+</code></pre></div>
+<p>Yang dipelajari: seeder, relasi antar tabel, role user, middleware, dan generate PDF.</p>
+</section><section id="trek-1-bab-02" class="bab"><h2><span class="bab-num">02</span><span>Jenis surat pindah ke database</span></h2>
+<p>Di Level 1 jenis surat ditaro di config. Masalahnya, kalau bagian akademik mau nambah jenis surat baru, harus panggil programmer. Pindahin ke database biar bisa diatur sendiri.</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan make:model LetterType -m
+</code></pre></div>
+<p>Migration-nya:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">public function up(): void
+{
+    Schema::create('letter_types', function (Blueprint $table) {
+        $table-&gt;id();
+        $table-&gt;string('name');
+        $table-&gt;string('slug')-&gt;unique();
+        $table-&gt;string('code', 20);
+        $table-&gt;boolean('is_active')-&gt;default(true);
+        $table-&gt;timestamps();
+    });
+}
+</code></pre></div>
+<p><code>slug</code> dipakai buat nyari template PDF-nya nanti. <code>code</code> dipakai di nomor surat, contoh <code>DISP</code>.</p>
+<p>Terus ganti kolom <code>type</code> di <code>letter_requests</code> jadi relasi. Bikin migration baru:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan make:migration change_type_to_relation_on_letter_requests_table
+</code></pre></div>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">public function up(): void
+{
+    Schema::table('letter_requests', function (Blueprint $table) {
+        $table-&gt;dropColumn('type');
+        $table-&gt;foreignId('letter_type_id')-&gt;after('user_id')-&gt;constrained();
+    });
+}
+</code></pre></div>
+<p>Karena ini project belajar dan datanya masih dummy, gampangnya reset aja:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan migrate:fresh
+</code></pre></div>
+<blockquote class="note">
+<p><code>migrate:fresh</code> ngehapus <strong>semua</strong> tabel terus bikin ulang dari nol. Jangan pernah jalanin ini di server produksi. Data hilang total, nggak ada undo.</p>
+</blockquote>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin sendiri model <code>LetterType</code>. Isinya: <code>$fillable</code>, cast <code>is_active</code> jadi boolean, relasi <code>letterRequests()</code> pakai <code>hasMany</code>, dan method <code>getRouteKeyName()</code> yang return <code>'slug'</code>.</p></div>
+<p>Update juga model <code>LetterRequest</code>: ganti <code>'type'</code> di <code>$fillable</code> jadi <code>'letter_type_id'</code>, lalu tambahin relasi:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">public function letterType(): BelongsTo
+{
+    return $this-&gt;belongsTo(LetterType::class);
+}
+</code></pre></div>
+</section><section id="trek-1-bab-03" class="bab"><h2><span class="bab-num">03</span><span>Seeder</span></h2>
+<p>Tabel <code>letter_types</code> sekarang kosong. Ngisi manual satu-satu tiap kali reset database itu capek. Seeder itu robot pengisi data awal.</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan make:seeder LetterTypeSeeder
+</code></pre></div>
+<p><code>database/seeders/LetterTypeSeeder.php</code>:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">&lt;?php
+
+namespace Database\Seeders;
+
+use App\Models\LetterType;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
+
+class LetterTypeSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $types = [
+            ['name' =&gt; 'Surat Dispensasi', 'code' =&gt; 'DISP'],
+            ['name' =&gt; 'Surat Pengajuan Judul Tugas Akhir', 'code' =&gt; 'TA'],
+        ];
+
+        foreach ($types as $type) {
+            LetterType::updateOrCreate(
+                ['slug' =&gt; Str::slug($type['name'])],
+                $type + ['slug' =&gt; Str::slug($type['name'])]
+            );
+        }
+    }
+}
+</code></pre></div>
+<p><code>updateOrCreate</code> artinya: kalau slug-nya udah ada, update; kalau belum, bikin baru. Jadi seeder-nya aman dijalanin berkali-kali tanpa bikin data dobel.</p>
+<p>Panggil dari <code>database/seeders/DatabaseSeeder.php</code>, di dalam <code>run()</code>:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">$this-&gt;call(LetterTypeSeeder::class);
+</code></pre></div>
+<p>Jalanin:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan db:seed
+</code></pre></div>
+<p>Atau sekalian reset plus isi: <code>php artisan migrate:fresh --seed</code>.</p>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - tambahin minimal 5 jenis surat lagi ke seeder, dengan kode yang masuk akal. Terus di <code>DatabaseSeeder</code>, bikin juga 2 user dummy pakai <code>User::create()</code>.</p></div>
+</section><section id="trek-1-bab-04" class="bab"><h2><span class="bab-num">04</span><span>Role user</span></h2>
+<p>Sekarang semua user statusnya sama. Kita butuh pembeda: mahasiswa dan admin.</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan make:migration add_role_to_users_table
+</code></pre></div>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">public function up(): void
+{
+    Schema::table('users', function (Blueprint $table) {
+        $table-&gt;string('role')-&gt;default('mahasiswa')-&gt;after('email');
+        $table-&gt;string('nim', 20)-&gt;nullable()-&gt;after('role');
+        $table-&gt;string('prodi', 100)-&gt;nullable()-&gt;after('nim');
+    });
+}
+</code></pre></div>
+<p>Di <code>app/Models/User.php</code>, tambahin <code>'role'</code>, <code>'nim'</code>, <code>'prodi'</code> ke <code>$fillable</code>, terus:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">public function isAdmin(): bool
+{
+    return $this-&gt;role === 'admin';
+}
+</code></pre></div>
+<p>Buat sekarang, cara jadi admin: ubah manual lewat phpMyAdmin, ganti kolom <code>role</code> jadi <code>admin</code>.</p>
+</section><section id="trek-1-bab-05" class="bab"><h2><span class="bab-num">05</span><span>Middleware</span></h2>
+<p>Middleware itu satpam di depan pintu. Tiap request lewat dia dulu sebelum masuk controller.</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan make:middleware EnsureUserIsAdmin
+</code></pre></div>
+<p><code>app/Http/Middleware/EnsureUserIsAdmin.php</code>:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">&lt;?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class EnsureUserIsAdmin
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        abort_unless($request-&gt;user()?-&gt;isAdmin(), 403);
+
+        return $next($request);
+    }
+}
+</code></pre></div>
+<p>Kasih nama pendek biar gampang dipanggil, di <code>bootstrap/app.php</code>:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">-&gt;withMiddleware(function (Middleware $middleware) {
+    $middleware-&gt;alias([
+        'admin' =&gt; \App\Http\Middleware\EnsureUserIsAdmin::class,
+    ]);
+})
+</code></pre></div>
+<p>Sekarang <code>middleware('admin')</code> bisa dipasang di route mana pun.</p>
+</section><section id="trek-1-bab-06" class="bab"><h2><span class="bab-num">06</span><span>Halaman admin</span></h2>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan make:controller Admin/LetterApprovalController
+</code></pre></div>
+<p>Dikasih <code>index()</code> dan <code>approve()</code> doang:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">&lt;?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\LetterRequest;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class LetterApprovalController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $requests = LetterRequest::with('user', 'letterType')
+            -&gt;when($request-&gt;status, fn ($query, $status) =&gt; $query-&gt;where('status', $status))
+            -&gt;latest()
+            -&gt;paginate(15);
+
+        return view('pages.admin.surat.index', compact('requests'));
+    }
+
+    public function approve(LetterRequest $letterRequest): RedirectResponse
+    {
+        abort_unless($letterRequest-&gt;status === 'pending', 422);
+
+        $letterRequest-&gt;update([
+            'status' =&gt; 'approved',
+            'letter_number' =&gt; $this-&gt;generateLetterNumber($letterRequest),
+            'approved_by' =&gt; auth()-&gt;id(),
+            'approved_at' =&gt; now(),
+        ]);
+
+        return back()-&gt;with('success', 'Surat disetujui.');
+    }
+
+    private function generateLetterNumber(LetterRequest $letterRequest): string
+    {
+        $sequence = LetterRequest::whereNotNull('letter_number')
+            -&gt;whereYear('approved_at', now()-&gt;year)
+            -&gt;count() + 1;
+
+        $roman = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][now()-&gt;month - 1];
+
+        return sprintf('%03d/%s/AKD/%s/%s', $sequence, $letterRequest-&gt;letterType-&gt;code, $roman, now()-&gt;year);
+    }
+}
+</code></pre></div>
+<p>Hasil nomornya: <code>001/DISP/AKD/VII/2026</code>.</p>
+<blockquote class="note">
+<p><code>-&gt;with('user', 'letterType')</code> itu eager loading. Tanpa ini, nampilin 15 baris butuh 31 query database, bukan 3. Namanya masalah N+1, dan ini penyebab web lemot nomor satu.</p>
+</blockquote>
+<p>Kolom baru yang dipakai di atas belum ada. Bikin migration-nya:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">public function up(): void
+{
+    Schema::table('letter_requests', function (Blueprint $table) {
+        $table-&gt;string('letter_number')-&gt;nullable()-&gt;unique()-&gt;after('letter_type_id');
+        $table-&gt;text('admin_note')-&gt;nullable();
+        $table-&gt;foreignId('approved_by')-&gt;nullable()-&gt;constrained('users');
+        $table-&gt;timestamp('approved_at')-&gt;nullable();
+    });
+}
+</code></pre></div>
+<p>Jangan lupa tambahin keempat kolom itu ke <code>$fillable</code> model <code>LetterRequest</code>.</p>
+<p>Route-nya:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">use App\Http\Controllers\Admin\LetterApprovalController;
+
+Route::middleware(['auth', 'admin'])-&gt;prefix('admin')-&gt;name('admin.')-&gt;group(function () {
+    Route::get('surat', [LetterApprovalController::class, 'index'])-&gt;name('surat.index');
+    Route::patch('surat/{letterRequest}/approve', [LetterApprovalController::class, 'approve'])-&gt;name('surat.approve');
+});
+</code></pre></div>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin sendiri:</p><ul>
+<li>Method <code>show()</code> di controller admin plus route dan view-nya</li>
+<li>Method <code>reject()</code>: wajib validasi <code>admin_note</code> minimal 5 karakter, status jadi <code>rejected</code>, dan <strong>jangan</strong> generate nomor surat</li>
+<li>View <code>pages/admin/surat/index.blade.php</code>, contek tabel dari Level 1, tambah kolom nama pemohon</li>
+<li>Menu "Kelola Surat" di navbar, dibungkus <code>@if (auth()-&gt;user()-&gt;isAdmin())</code> biar mahasiswa nggak lihat</li>
+</ul></div>
+
+<p>Contoh bentuk tombol approve, buat contekan form method PATCH:</p>
+<div class="codeblock"><span class="codelang">xml</span><pre><code class="language-xml">&lt;form method="POST" action="{{ route('admin.surat.approve', $letterRequest) }}"&gt;
+    @csrf
+    @method('PATCH')
+    &lt;x-primary-button&gt;Setujui&lt;/x-primary-button&gt;
+&lt;/form&gt;
+</code></pre></div>
+</section><section id="trek-1-bab-07" class="bab"><h2><span class="bab-num">07</span><span>Generate PDF</span></h2>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">composer require barryvdh/laravel-dompdf
+</code></pre></div>
+<p>Tambahin method ini ke <code>LetterRequestController</code> (yang punya mahasiswa):</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">public function pdf(LetterRequest $surat)
+{
+    abort_unless($surat-&gt;user_id === request()-&gt;user()-&gt;id &amp;&amp; $surat-&gt;status === 'approved', 403);
+
+    $surat-&gt;load('letterType', 'user', 'approver');
+
+    return \Barryvdh\DomPDF\Facade\Pdf::loadView("pdf.{$surat-&gt;letterType-&gt;slug}", ['letterRequest' =&gt; $surat])
+        -&gt;download("{$surat-&gt;letter_number}.pdf");
+}
+</code></pre></div>
+<p>Route-nya:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">Route::get('surat/{surat}/pdf', [LetterRequestController::class, 'pdf'])-&gt;name('surat.pdf');
+</code></pre></div>
+<p>Nama file template harus <strong>sama persis</strong> dengan slug di tabel <code>letter_types</code>, karena dipanggil pakai <code>pdf.{$slug}</code>.</p>
+<p><code>resources/views/pdf/surat-dispensasi.blade.php</code>:</p>
+<div class="codeblock"><span class="codelang">xml</span><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;style&gt;
+        body { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.6; }
+        .header { text-align: center; border-bottom: 3px double #000; padding-bottom: 10px; }
+        .header h1 { margin: 0; font-size: 16pt; }
+        .header p { margin: 2px 0; font-size: 10pt; }
+        .title { text-align: center; margin: 25px 0 5px; font-weight: bold; text-decoration: underline; }
+        .number { text-align: center; margin-bottom: 25px; }
+        table.detail td { padding: 3px 0; vertical-align: top; }
+        .signature { margin-top: 50px; width: 250px; float: right; text-align: center; }
+        .signature .name { margin-top: 70px; font-weight: bold; text-decoration: underline; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="header"&gt;
+        &lt;h1&gt;UNIVERSITAS CONTOH&lt;/h1&gt;
+        &lt;p&gt;Jl. Pendidikan No. 1, Kota Contoh | Telp. (021) 1234567&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="title"&gt;SURAT DISPENSASI&lt;/div&gt;
+    &lt;div class="number"&gt;Nomor: {{ $letterRequest-&gt;letter_number }}&lt;/div&gt;
+
+    &lt;p&gt;Yang bertanda tangan di bawah ini menerangkan bahwa:&lt;/p&gt;
+
+    &lt;table class="detail"&gt;
+        &lt;tr&gt;&lt;td width="140"&gt;Nama&lt;/td&gt;&lt;td width="15"&gt;:&lt;/td&gt;&lt;td&gt;{{ $letterRequest-&gt;user-&gt;name }}&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;NIM&lt;/td&gt;&lt;td&gt;:&lt;/td&gt;&lt;td&gt;{{ $letterRequest-&gt;user-&gt;nim }}&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Program Studi&lt;/td&gt;&lt;td&gt;:&lt;/td&gt;&lt;td&gt;{{ $letterRequest-&gt;user-&gt;prodi }}&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+
+    &lt;p&gt;
+        Diberikan dispensasi untuk tidak mengikuti kegiatan perkuliahan
+        @if ($letterRequest-&gt;start_date)
+            terhitung tanggal {{ $letterRequest-&gt;start_date-&gt;translatedFormat('d F Y') }}
+            sampai {{ $letterRequest-&gt;end_date?-&gt;translatedFormat('d F Y') }}
+        @endif
+        dengan keperluan {{ $letterRequest-&gt;purpose }}.
+    &lt;/p&gt;
+
+    &lt;p&gt;Demikian surat ini dibuat untuk dipergunakan sebagaimana mestinya.&lt;/p&gt;
+
+    &lt;div class="signature"&gt;
+        &lt;p&gt;Kota Contoh, {{ $letterRequest-&gt;approved_at-&gt;translatedFormat('d F Y') }}&lt;/p&gt;
+        &lt;p&gt;Bagian Akademik&lt;/p&gt;
+        &lt;p class="name"&gt;{{ $letterRequest-&gt;approver-&gt;name }}&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></div>
+<p>Biar nama bulan keluar Bahasa Indonesia, set <code>'locale' =&gt; 'id'</code> di <code>config/app.php</code>.</p>
+<blockquote class="note">
+<p>dompdf nggak bisa baca Tailwind. Harus CSS biasa, ditulis langsung di file itu.</p>
+</blockquote>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin template PDF buat jenis surat lain yang lo seed tadi, minimal 3. Header sama tanda tangannya sama, yang beda cuma judul dan isi paragrafnya. Kalau capek copy-paste header, pindahin header dan CSS ke <code>resources/views/pdf/layout.blade.php</code>, terus template lain tinggal <code>@extends('pdf.layout')</code>.</p></div>
+</section><section id="trek-1-bab-08" class="bab"><h2><span class="bab-num">08</span><span>Checklist Level 2</span></h2>
+<ul>
+<li class="check"><input type="checkbox"/><span>Tabel letter_types + relasi di letter_requests</span></li>
+<li class="check"><input type="checkbox"/><span>Model LetterType lengkap</span></li>
+<li class="check"><input type="checkbox"/><span>Seeder isi minimal 7 jenis surat</span></li>
+<li class="check"><input type="checkbox"/><span>Kolom role, nim, prodi di tabel users</span></li>
+<li class="check"><input type="checkbox"/><span>Middleware admin jalan, mahasiswa dapet 403</span></li>
+<li class="check"><input type="checkbox"/><span>Halaman admin nampilin semua pengajuan</span></li>
+<li class="check"><input type="checkbox"/><span>Approve jalan dan nomor surat kegenerate</span></li>
+<li class="check"><input type="checkbox"/><span>Reject jalan dan wajib isi alasan</span></li>
+<li class="check"><input type="checkbox"/><span>Menu admin cuma muncul buat admin</span></li>
+<li class="check"><input type="checkbox"/><span>PDF kedownload dan isinya bener</span></li>
+<li class="check"><input type="checkbox"/><span>Minimal 3 template PDF tambahan</span></li>
+</ul>
+</section><section id="trek-1-bab-09" class="bab"><h2><span class="bab-num">09</span><span>Kalau masih kurang nantang</span></h2>
+<ul>
+<li>Kirim email otomatis waktu surat disetujui (<code>php artisan make:notification</code>)</li>
+<li>Upload lampiran, misal surat dokter buat dispensasi, pakai <code>Storage</code></li>
+<li>QR code di PDF yang ngarah ke halaman cek keaslian surat</li>
+<li>Approval bertingkat: kaprodi dulu, baru dekan</li>
+<li>Export rekap bulanan ke Excel</li>
+</ul>
+<blockquote class="note">
+<p>Satu hal yang perlu diketahui: nomor surat di panduan ini digenerate pakai <code>count() + 1</code>. Kalau dua admin approve barengan persis, nomornya bisa kembar. Buat belajar aman, buat dipakai beneran harus diganti pakai tabel counter terpisah plus <code>lockForUpdate()</code>.</p>
+</blockquote>
+</section><footer><span>Bagian ini selesai.</span><span>Juli 2026</span></footer></div><div class="panel" data-track="trek-2"><div class="hero"><span class="eyebrow">Git &amp; GitHub</span><h2>Simpen kodenya online</h2><p>Pakai Git Bash buat nyimpen riwayat kode, terus push ke GitHub biar aman dan bisa dipamerin.</p></div><section id="trek-2-bab-01" class="bab"><h2><span class="bab-num">01</span><span>Kenapa perlu Git</span></h2>
+<p>Git itu tombol undo raksasa buat kode. Tiap perubahan disimpen, dan lo bisa balik ke versi kapan pun.</p>
+<p>GitHub itu tempat nyimpen Git lo di internet. Gunanya: kode nggak hilang kalau laptop rusak, bisa dikerjain bareng, dan jadi portofolio yang bisa dilihat orang.</p>
+<p>Beda dua-duanya: Git jalan di laptop lo, GitHub di internet. Bisa pakai Git tanpa GitHub, tapi jangan.</p>
+</section><section id="trek-2-bab-02" class="bab"><h2><span class="bab-num">02</span><span>Setelan awal</span></h2>
+<p>Buka <strong>Git Bash</strong>, jalanin sekali seumur hidup:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">git config --global user.name "Nama Lo"
+git config --global user.email "email@yang-dipakai-daftar-github.com"
+git config --global init.defaultBranch main
+</code></pre></div>
+<p>Email-nya harus sama dengan yang lo pakai daftar GitHub, biar commit lo keitung.</p>
+<p>Cek udah bener:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">git config --list
+</code></pre></div>
+</section><section id="trek-2-bab-03" class="bab"><h2><span class="bab-num">03</span><span>Jangan sampai kepush</span></h2>
+<p>Sebelum apa-apa: file <code>.env</code> isinya password database dan kunci aplikasi. <strong>Jangan pernah</strong> masuk ke GitHub.</p>
+<p>Laravel udah otomatis bikin file <code>.gitignore</code> yang ngeblok <code>.env</code>, <code>vendor/</code>, sama <code>node_modules/</code>. Cek dulu isinya:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">cat .gitignore
+</code></pre></div>
+<p>Pastiin ada baris <code>.env</code> di situ. Kalau nggak ada, tambahin sendiri.</p>
+<p><code>vendor/</code> dan <code>node_modules/</code> juga sengaja diblokir karena isinya ribuan file hasil download. Orang lain tinggal jalanin <code>composer install</code> dan <code>npm install</code> buat dapetin isinya lagi.</p>
+</section><section id="trek-2-bab-04" class="bab"><h2><span class="bab-num">04</span><span>Commit pertama</span></h2>
+<p>Masuk ke folder project dulu:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">cd /c/laragon/www/surat-akademik
+git init
+git status
+</code></pre></div>
+<p><code>git status</code> nampilin file apa aja yang berubah. Warna merah artinya belum disimpen Git.</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">git add .
+git commit -m "Setup awal project Laravel"
+</code></pre></div>
+<ul>
+<li><code>git add .</code> artinya "siapin semua perubahan"</li>
+<li><code>git commit -m "..."</code> artinya "simpen, dengan catatan ini"</li>
+</ul>
+<p>Pesan commit ditulis jelas: <code>Tambah form pengajuan surat</code>, bukan <code>update</code> atau <code>asdf</code>. Nanti lo sendiri yang bingung.</p>
+<p>Lihat riwayatnya:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">git log --oneline
+</code></pre></div>
+</section><section id="trek-2-bab-05" class="bab"><h2><span class="bab-num">05</span><span>Bikin repo di GitHub dan push</span></h2>
+<p>Buka <a href="https://github.com/new">github.com/new</a>. Isi:</p>
+<ul>
+<li>Repository name: <code>surat-akademik</code></li>
+<li>Pilih <strong>Public</strong> atau <strong>Private</strong>, bebas</li>
+<li><strong>Jangan</strong> centang "Add a README file". Biarin kosong, soalnya project kita udah ada isinya.</li>
+</ul>
+<p>Klik Create repository. GitHub bakal nampilin alamat repo-nya, bentuknya <code>https://github.com/username/surat-akademik.git</code>.</p>
+<p>Balik ke Git Bash:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">git remote add origin https://github.com/username/surat-akademik.git
+git push -u origin main
+</code></pre></div>
+<p>Ganti <code>username</code> sama username GitHub lo.</p>
+<p>Pas pertama kali push, bakal muncul jendela login GitHub. Login lewat browser aja, paling gampang.</p>
+<p>Refresh halaman GitHub-nya. Kode lo udah ada di situ.</p>
+<blockquote class="note">
+<p>Kalau muncul error <code>src refspec main does not match any</code>, berarti branch lo masih namanya <code>master</code>. Ganti dengan <code>git branch -M main</code>, terus push lagi.</p>
+</blockquote>
+</section><section id="trek-2-bab-06" class="bab"><h2><span class="bab-num">06</span><span>Alur harian</span></h2>
+<p>Tiap selesai ngerjain satu fitur, ulangi tiga langkah ini:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">git add .
+git commit -m "Tambah halaman detail surat"
+git push
+</code></pre></div>
+<p>Cuma itu. <code>git push</code> doang, tanpa embel-embel, karena <code>-u origin main</code> tadi udah nyimpen tujuannya.</p>
+<p>Kalau ngoding di komputer lain, ambil versi terbaru dulu:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">git pull
+</code></pre></div>
+</section><section id="trek-2-bab-07" class="bab"><h2><span class="bab-num">07</span><span>Branch</span></h2>
+<p>Branch itu jalur terpisah. Gunanya biar kalau lo bikin fitur baru dan ternyata kacau, kode utama tetep aman.</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">git checkout -b fitur-pdf
+</code></pre></div>
+<p>Kerja seperti biasa, <code>add</code> dan <code>commit</code> di branch itu. Kalau udah beres dan mau digabung ke jalur utama:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">git checkout main
+git merge fitur-pdf
+git push
+</code></pre></div>
+<p>Pindah-pindah branch: <code>git checkout main</code> atau <code>git checkout fitur-pdf</code>. Lihat lo lagi di branch mana: <code>git branch</code>.</p>
+</section><section id="trek-2-bab-08" class="bab"><h2><span class="bab-num">08</span><span>Perintah darurat</span></h2>
+<table>
+<thead>
+<tr>
+<th>Situasi</th>
+<th>Perintah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Salah edit file, belum di-commit</td>
+<td><code>git checkout -- namafile</code></td>
+</tr>
+<tr>
+<td>Udah <code>git add</code>, mau dibatalin</td>
+<td><code>git reset namafile</code></td>
+</tr>
+<tr>
+<td>Pesan commit terakhir salah tulis</td>
+<td><code>git commit --amend -m "Pesan baru"</code></td>
+</tr>
+<tr>
+<td>Mau lihat perubahan apa aja</td>
+<td><code>git diff</code></td>
+</tr>
+<tr>
+<td>Mau download project orang</td>
+<td><code>git clone &lt;url-repo&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote class="note">
+<p>Jangan pakai <code>git reset --hard</code> kalau belum paham. Itu ngehapus kerjaan lo tanpa bisa dibalikin.</p>
+</blockquote>
+</section><section id="trek-2-bab-09" class="bab"><h2><span class="bab-num">09</span><span>Habis clone dari GitHub</span></h2>
+<p>Kalau lo atau orang lain clone project Laravel dari GitHub, foldernya belum bisa langsung jalan. Harus disiapin dulu:</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm run dev
+</code></pre></div>
+<p>Ini juga alasan kenapa <code>vendor/</code> sama <code>.env</code> nggak ikut di-push: semuanya bisa dibikin ulang lewat enam perintah itu.</p>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin file <code>README.md</code> di root project, isinya: nama project, apa fungsinya, dan enam perintah di atas sebagai langkah instalasi. File ini yang pertama dilihat orang waktu buka repo lo.</p></div></section><footer><span>Bagian ini selesai.</span><span>Juli 2026</span></footer></div></main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+document.querySelectorAll('pre code').forEach(function(b){ if(window.hljs) hljs.highlightElement(b); });
+
+var tabs = document.querySelectorAll('.tab');
+var panels = document.querySelectorAll('.panel');
+var groups = document.querySelectorAll('.toc-group');
+var toc = document.getElementById('toc');
+var btn = document.getElementById('menuBtn');
+
+function openTrack(id, scroll){
+  tabs.forEach(function(t){ t.classList.toggle('on', t.dataset.track === id); });
+  panels.forEach(function(p){ p.classList.toggle('on', p.dataset.track === id); });
+  groups.forEach(function(g){ g.classList.toggle('on', g.dataset.track === id); });
+  if (scroll) window.scrollTo({top:0});
+}
+tabs.forEach(function(t){ t.addEventListener('click', function(){ openTrack(t.dataset.track, true); }); });
+openTrack(tabs[0].dataset.track, false);
+
+if (location.hash) {
+  var el = document.querySelector(location.hash);
+  if (el) { openTrack(el.closest('.panel').dataset.track, false); el.scrollIntoView(); }
+}
+
+var links = document.querySelectorAll('nav.toc a');
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(!e.isIntersecting) return;
+    links.forEach(function(l){ l.classList.toggle('on', l.dataset.target === e.target.id); });
+  });
+}, {rootMargin:'-130px 0px -70% 0px'});
+document.querySelectorAll('section.bab').forEach(function(s){ io.observe(s); });
+
+btn.addEventListener('click', function(){
+  btn.setAttribute('aria-expanded', toc.classList.toggle('open'));
+});
+toc.addEventListener('click', function(e){ if(e.target.closest('a')) toc.classList.remove('open'); });
+</script>
+</body>
+</html>
