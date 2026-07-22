@@ -283,7 +283,16 @@ cd surat-akademik
 @if ($status === 'pending') ... @endif
 @foreach ($items as $item) ... @endforeach
 </code></pre></div>
-<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin halaman <code>/bantuan</code> dengan cara yang sama. View-nya di <code>pages/bantuan/index.blade.php</code>.</p></div>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin halaman <code>/bantuan</code>. Caranya persis kayak <code>/tentang</code> barusan, tinggal salin dan ganti kata:</p><ol>
+<li>Buka <code>routes/web.php</code>. Salin 3 baris route <code>/tentang</code> tadi, tempel di bawahnya</li>
+<li>Di baris salinan itu, ganti kata <code>tentang</code> jadi <code>bantuan</code>. Ada 2 tempat</li>
+<li>Bikin folder <code>resources/views/pages/bantuan/</code>, terus bikin file <code>index.blade.php</code> di dalamnya</li>
+<li>Salin semua isi <code>pages/tentang/index.blade.php</code> ke file baru itu</li>
+<li>Ganti tulisan di dalam <code>&lt;h1&gt;</code> sama <code>&lt;p&gt;</code> sesuka lo</li>
+<li>Buka <code>127.0.0.1:8000/bantuan</code></li>
+</ol></div>
+
+<p>Kalau halamannya muncul, berarti lo udah paham hubungan Route sama View. Cuma itu targetnya.</p>
 </section><section id="trek-0-bab-04" class="bab"><h2><span class="bab-num">04</span><span>Login dan register instan pakai Breeze</span></h2>
 <p>Nulis sistem login dari nol itu ribet dan gampang bocor. Laravel udah nyediain paketnya, namanya Breeze.</p>
 <div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">composer require laravel/breeze --dev
@@ -409,7 +418,17 @@ return [
 ];
 </code></pre></div>
 <p>Manggilnya dari mana aja: <code>config('letters.types')</code>.</p>
-<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - tambahin 3 jenis surat lagi ke daftar itu. Contoh: surat keterangan lulus, surat rekomendasi beasiswa, surat pengantar kunjungan industri.</p></div>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - tambahin 3 jenis surat lagi di file itu.</p></div>
+<p>Salin salah satu baris yang udah ada, misal baris ini:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">'magang' =&gt; 'Surat Permohonan Magang',
+</code></pre></div>
+<p>Tempel di bawahnya, terus ganti dua bagiannya:</p>
+<ul>
+<li>Bagian kiri (<code>'magang'</code>) itu kode. Wajib huruf kecil semua, tanpa spasi. Kalau dua kata, pisah pakai tanda minus: <code>'keterangan-lulus'</code></li>
+<li>Bagian kanan itu tulisan yang dilihat user. Bebas</li>
+</ul>
+<p>Tiga yang bisa lo tambahin: surat keterangan lulus, surat rekomendasi beasiswa, surat pengantar kunjungan industri.</p>
+<p>Jangan lupa koma di ujung tiap baris. Lupa koma, langsung error.</p>
 </section><section id="trek-0-bab-08" class="bab"><h2><span class="bab-num">08</span><span>Controller dan form pengajuan</span></h2>
 <div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan make:controller LetterRequestController
 </code></pre></div>
@@ -593,19 +612,79 @@ Route::middleware('auth')-&gt;group(function () {
 &lt;/x-app-layout&gt;
 </code></pre></div>
 <p><code>@forelse ... @empty ... @endforelse</code> itu foreach yang punya cadangan kalau datanya kosong.</p>
-<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin sendiri <code>pages/surat/show.blade.php</code>. Contek pola di atas. Tampilkan: jenis surat, keperluan, tanggal mulai, tanggal selesai, status, dan tanggal pengajuan. Kasih tombol Kembali ke <code>route('surat.index')</code>.</p></div>
+<h3>Halaman detail</h3>
+<p>Ini file terakhir biar aplikasinya jalan utuh. Bikin <code>resources/views/pages/surat/show.blade.php</code>, salin semua ini:</p>
+<div class="codeblock"><span class="codelang">xml</span><pre><code class="language-xml">&lt;x-app-layout&gt;
+    &lt;x-slot name="header"&gt;
+        &lt;h2 class="text-xl font-semibold text-gray-800"&gt;Detail Pengajuan&lt;/h2&gt;
+    &lt;/x-slot&gt;
+
+    &lt;div class="py-12"&gt;
+        &lt;div class="mx-auto max-w-3xl sm:px-6 lg:px-8"&gt;
+            &lt;div class="rounded-lg bg-white p-6 shadow-sm"&gt;
+                &lt;h3 class="text-lg font-bold text-gray-900"&gt;
+                    {{ config('letters.types')[$letterRequest-&gt;type] }}
+                &lt;/h3&gt;
+
+                &lt;table class="mt-5 w-full text-sm"&gt;
+                    &lt;tr class="border-b"&gt;
+                        &lt;td class="w-48 py-2 text-gray-500"&gt;Status&lt;/td&gt;
+                        &lt;td class="py-2"&gt;{{ ucfirst($letterRequest-&gt;status) }}&lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr class="border-b"&gt;
+                        &lt;td class="py-2 text-gray-500"&gt;Keperluan&lt;/td&gt;
+                        &lt;td class="py-2"&gt;{{ $letterRequest-&gt;purpose }}&lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr class="border-b"&gt;
+                        &lt;td class="py-2 text-gray-500"&gt;Tanggal Mulai&lt;/td&gt;
+                        &lt;td class="py-2"&gt;{{ $letterRequest-&gt;start_date?-&gt;format('d/m/Y') ?? '-' }}&lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr class="border-b"&gt;
+                        &lt;td class="py-2 text-gray-500"&gt;Tanggal Selesai&lt;/td&gt;
+                        &lt;td class="py-2"&gt;{{ $letterRequest-&gt;end_date?-&gt;format('d/m/Y') ?? '-' }}&lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr&gt;
+                        &lt;td class="py-2 text-gray-500"&gt;Diajukan&lt;/td&gt;
+                        &lt;td class="py-2"&gt;{{ $letterRequest-&gt;created_at-&gt;format('d/m/Y H:i') }}&lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+
+                &lt;div class="mt-8"&gt;
+                    &lt;a href="{{ route('surat.index') }}" class="text-sm text-gray-600"&gt;Kembali&lt;/a&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/x-app-layout&gt;
+</code></pre></div>
+<p>Buka salah satu pengajuan dari halaman daftar, pastiin muncul.</p>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - ubah tiga hal kecil di file yang barusan lo salin:</p><ol>
+<li>Ganti tulisan <code>Detail Pengajuan</code> di bagian header jadi <code>Rincian Surat</code></li>
+<li>Ganti label <code>Diajukan</code> jadi <code>Tanggal Pengajuan</code></li>
+<li>Tambahin satu baris nama pemohon. Caranya: salin blok <code>&lt;tr&gt;</code> yang isinya Status, tempel di bawah blok Keperluan, terus ganti kata <code>Status</code> jadi <code>Nama Pemohon</code> dan ganti <code>{{ ucfirst($letterRequest-&gt;status) }}</code> jadi <code>{{ $letterRequest-&gt;user-&gt;name }}</code></li>
+</ol></div>
+
+<p>Simpan, refresh browser. Kalau tiga-tiganya berubah, berarti lo udah bisa baca kode Blade. Itu doang targetnya.</p>
 </section><section id="trek-0-bab-11" class="bab"><h2><span class="bab-num">11</span><span>Menu navigasi</span></h2>
 <p>Breeze udah bikin navbar di <code>resources/views/layouts/navigation.blade.php</code>. Buka file itu, cari bagian <code>&lt;x-nav-link&gt;</code> yang isinya Dashboard.</p>
-<p>Ini contoh <strong>satu</strong> menu, cuma ini yang dikasih:</p>
-<div class="codeblock"><span class="codelang">xml</span><pre><code class="language-xml">&lt;x-nav-link :href="route('surat.index')" :active="request()-&gt;routeIs('surat.*')"&gt;
+<p>Ganti seluruh blok <code>&lt;x-nav-link&gt;</code> Dashboard tadi jadi dua menu ini:</p>
+<div class="codeblock"><span class="codelang">xml</span><pre><code class="language-xml">&lt;x-nav-link :href="route('surat.index')" :active="request()-&gt;routeIs('surat.index')"&gt;
     Surat Saya
 &lt;/x-nav-link&gt;
-</code></pre></div>
-<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - tambahin sendiri di file yang sama:</p><ul>
-<li>Menu "Ajukan Surat" yang ngarah ke <code>route('surat.create')</code></li>
-<li>Salin dua menu tadi ke bagian bawah file, yang pakai tag <code>&lt;x-responsive-nav-link&gt;</code>. Breeze punya dua navbar: satu buat layar lebar, satu buat HP. Kalau lo cuma isi yang atas, di HP menunya nggak muncul.</li>
-</ul></div>
 
+&lt;x-nav-link :href="route('surat.create')" :active="request()-&gt;routeIs('surat.create')"&gt;
+    Ajukan Surat
+&lt;/x-nav-link&gt;
+</code></pre></div>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - navbar Breeze ada dua: satu buat layar lebar, satu buat HP. Yang barusan lo isi itu yang layar lebar. Sekarang isi yang buat HP:</p><ol>
+<li>Scroll ke bawah, cari komentar <code>&lt;!-- Responsive Navigation Menu --&gt;</code></li>
+<li>Di situ ada <code>&lt;x-responsive-nav-link&gt;</code> yang isinya Dashboard</li>
+<li>Salin dua menu yang barusan lo bikin, tempel gantiin blok Dashboard itu</li>
+<li>Ganti tulisan <code>x-nav-link</code> jadi <code>x-responsive-nav-link</code>. Ada 4 tempat: 2 tag pembuka, 2 tag penutup</li>
+<li>Simpan, terus kecilin lebar window browser sampai menunya berubah jadi ikon garis tiga. Klik ikonnya</li>
+</ol></div>
+
+<p>Dua menu tadi muncul? Selesai.</p>
 </section><section id="trek-0-bab-12" class="bab"><h2><span class="bab-num">12</span><span>Kalau error</span></h2>
 <p>Baca <strong>baris pertama</strong> pesan error, bukan tumpukan panjang di bawahnya. Hampir semua error pemula ada di tabel ini.</p>
 <table>
@@ -669,8 +748,8 @@ Route::middleware('auth')-&gt;group(function () {
 <li class="check"><input type="checkbox"/><span>Controller + route surat jalan</span></li>
 <li class="check"><input type="checkbox"/><span>Form pengajuan bisa nyimpen data</span></li>
 <li class="check"><input type="checkbox"/><span>Daftar surat muncul</span></li>
-<li class="check"><input type="checkbox"/><span>Halaman detail surat dibikin sendiri</span></li>
-<li class="check"><input type="checkbox"/><span>Menu navigasi lengkap, desktop dan HP</span></li>
+<li class="check"><input type="checkbox"/><span>Halaman detail surat muncul, dan 3 ubahan latihannya kelar</span></li>
+<li class="check"><input type="checkbox"/><span>Menu navigasi muncul di layar lebar dan di HP</span></li>
 </ul>
 <p>Kelar semua? Lanjut Level 2.</p>
 </section><footer><span>Bagian ini selesai.</span><span>Juli 2026</span></footer></div><div class="panel" data-track="trek-1"><div class="hero"><span class="eyebrow">Level 2 · Lanjutan</span><h2>Sistemnya jadi kepakai</h2><p>Seeder, role user, middleware admin, alur approve, dan surat keluar jadi PDF bernomor otomatis.</p></div><section id="trek-1-bab-01" class="bab"><h2><span class="bab-num">01</span><span>Apa yang ditambahin</span></h2>
@@ -715,7 +794,33 @@ Route::middleware('auth')-&gt;group(function () {
 <blockquote class="note">
 <p><code>migrate:fresh</code> ngehapus <strong>semua</strong> tabel terus bikin ulang dari nol. Jangan pernah jalanin ini di server produksi. Data hilang total, nggak ada undo.</p>
 </blockquote>
-<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin sendiri model <code>LetterType</code>. Isinya: <code>$fillable</code>, cast <code>is_active</code> jadi boolean, relasi <code>letterRequests()</code> pakai <code>hasMany</code>, dan method <code>getRouteKeyName()</code> yang return <code>'slug'</code>.</p></div>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin file <code>app/Models/LetterType.php</code>. Salin ini dulu, udah hampir jadi:</p></div>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">&lt;?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class LetterType extends Model
+{
+    protected $fillable = ['name', 'slug', 'code', 'is_active'];
+
+    protected function casts(): array
+    {
+        return ['is_active' =&gt; 'boolean'];
+    }
+
+    // TUGAS: bikin relasi ke LetterRequest di sini
+}
+</code></pre></div>
+<p>Tugasnya cuma satu: ganti baris <code>// TUGAS</code> jadi method relasi. Contekannya ada di model <code>LetterRequest</code>, bagian <code>user()</code>. Tiga hal yang beda:</p>
+<ul>
+<li>Nama methodnya <code>letterRequests</code>, jamak, soalnya satu jenis surat punya banyak pengajuan</li>
+<li>Tipe kembaliannya <code>HasMany</code>, bukan <code>BelongsTo</code></li>
+<li>Isinya <code>return $this-&gt;hasMany(LetterRequest::class);</code></li>
+</ul>
+<p>Kalau bingung, buka lagi bab 6 di Level 1 dan bandingin dua-duanya baris per baris.</p>
 <p>Update juga model <code>LetterRequest</code>: ganti <code>'type'</code> di <code>$fillable</code> jadi <code>'letter_type_id'</code>, lalu tambahin relasi:</p>
 <div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">public function letterType(): BelongsTo
 {
@@ -761,7 +866,21 @@ class LetterTypeSeeder extends Seeder
 <div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan db:seed
 </code></pre></div>
 <p>Atau sekalian reset plus isi: <code>php artisan migrate:fresh --seed</code>.</p>
-<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - tambahin minimal 5 jenis surat lagi ke seeder, dengan kode yang masuk akal. Terus di <code>DatabaseSeeder</code>, bikin juga 2 user dummy pakai <code>User::create()</code>.</p></div>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - dua hal, dua-duanya tinggal salin dan ganti tulisan.</p></div>
+<p><strong>Satu.</strong> Tambahin 5 jenis surat lagi ke seeder. Salin baris yang udah ada, tempel di bawahnya, ganti <code>name</code> sama <code>code</code>-nya:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">['name' =&gt; 'Surat Keterangan Aktif Kuliah', 'code' =&gt; 'AKTIF'],
+</code></pre></div>
+<p><code>code</code> itu singkatan yang nanti nongol di nomor surat. Huruf besar semua, jangan pakai spasi.</p>
+<p><strong>Dua.</strong> Bikin user dummy. Buka <code>database/seeders/DatabaseSeeder.php</code>, tempel ini di dalam <code>run()</code>:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">\App\Models\User::create([
+    'name' =&gt; 'Admin Akademik',
+    'email' =&gt; 'admin@kampus.test',
+    'password' =&gt; bcrypt('password'),
+    'role' =&gt; 'admin',
+]);
+</code></pre></div>
+<p>Salin lagi blok itu buat user kedua, ganti nama, email, dan <code>role</code>-nya jadi <code>mahasiswa</code>.</p>
+<p>Jalanin <code>php artisan migrate:fresh --seed</code>, terus coba login pakai email dan password <code>password</code>.</p>
 </section><section id="trek-1-bab-04" class="bab"><h2><span class="bab-num">04</span><span>Role user</span></h2>
 <p>Sekarang semua user statusnya sama. Kita butuh pembeda: mahasiswa dan admin.</p>
 <div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">php artisan make:migration add_role_to_users_table
@@ -889,19 +1008,39 @@ Route::middleware(['auth', 'admin'])-&gt;prefix('admin')-&gt;name('admin.')-&gt;
     Route::patch('surat/{letterRequest}/approve', [LetterApprovalController::class, 'approve'])-&gt;name('surat.approve');
 });
 </code></pre></div>
-<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin sendiri:</p><ul>
-<li>Method <code>show()</code> di controller admin plus route dan view-nya</li>
-<li>Method <code>reject()</code>: wajib validasi <code>admin_note</code> minimal 5 karakter, status jadi <code>rejected</code>, dan <strong>jangan</strong> generate nomor surat</li>
-<li>View <code>pages/admin/surat/index.blade.php</code>, contek tabel dari Level 1, tambah kolom nama pemohon</li>
-<li>Menu "Kelola Surat" di navbar, dibungkus <code>@if (auth()-&gt;user()-&gt;isAdmin())</code> biar mahasiswa nggak lihat</li>
-</ul></div>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin method <code>reject()</code>. Salin kerangka ini ke <code>LetterApprovalController</code>, di bawah <code>approve()</code>:</p></div>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">public function reject(Request $request, LetterRequest $letterRequest): RedirectResponse
+{
+    $data = $request-&gt;validate([
+        'admin_note' =&gt; ['required', 'string', 'min:5'],
+    ]);
 
-<p>Contoh bentuk tombol approve, buat contekan form method PATCH:</p>
+    // TUGAS: ubah status jadi 'rejected' dan simpan admin_note
+
+    return back()-&gt;with('success', 'Surat ditolak.');
+}
+</code></pre></div>
+<p>Ganti baris <code>// TUGAS</code> jadi satu baris. Contekannya ada di <code>approve()</code> persis di atasnya, yang barisnya <code>$letterRequest-&gt;update([...])</code>. Bedanya, di sini isinya cuma dua: statusnya <code>rejected</code>, dan alasannya dari <code>$data['admin_note']</code>.</p>
+<p>Yang <strong>nggak boleh</strong> lo tulis di sini: baris <code>letter_number</code>. Surat yang ditolak nggak boleh dapet nomor, soalnya nomor surat itu bukti surat resmi udah terbit.</p>
+<p>Habis itu daftarin route-nya, tempel di grup admin:</p>
+<div class="codeblock"><span class="codelang">php</span><pre><code class="language-php">Route::patch('surat/{letterRequest}/reject', [LetterApprovalController::class, 'reject'])-&gt;name('surat.reject');
+</code></pre></div>
+<p>Buat view <code>pages/admin/surat/index.blade.php</code>, jangan bikin dari nol. Salin <code>pages/surat/index.blade.php</code> dari Level 1, terus ganti tiga hal: judulnya, tambah satu kolom nama pemohon pakai <code>{{ $letterRequest-&gt;user-&gt;name }}</code>, dan ganti kolom aksinya jadi dua tombol ini:</p>
 <div class="codeblock"><span class="codelang">xml</span><pre><code class="language-xml">&lt;form method="POST" action="{{ route('admin.surat.approve', $letterRequest) }}"&gt;
     @csrf
     @method('PATCH')
     &lt;x-primary-button&gt;Setujui&lt;/x-primary-button&gt;
 &lt;/form&gt;
+</code></pre></div>
+<p>Buat tombol Tolak, salin form di atas, ganti <code>approve</code> jadi <code>reject</code>, terus tambahin satu input di dalamnya:</p>
+<div class="codeblock"><span class="codelang">xml</span><pre><code class="language-xml">&lt;input name="admin_note" placeholder="Alasan penolakan" class="rounded-md border-gray-300 text-sm" /&gt;
+</code></pre></div>
+<p>Terakhir, tambahin menu di navbar. Tempel di bawah menu yang udah ada:</p>
+<div class="codeblock"><span class="codelang">xml</span><pre><code class="language-xml">@if (auth()-&gt;user()-&gt;isAdmin())
+    &lt;x-nav-link :href="route('admin.surat.index')" :active="request()-&gt;routeIs('admin.surat.*')"&gt;
+        Kelola Surat
+    &lt;/x-nav-link&gt;
+@endif
 </code></pre></div>
 </section><section id="trek-1-bab-07" class="bab"><h2><span class="bab-num">07</span><span>Generate PDF</span></h2>
 <div class="codeblock"><span class="codelang">bash</span><pre><code class="language-bash">composer require barryvdh/laravel-dompdf
@@ -978,7 +1117,16 @@ Route::middleware(['auth', 'admin'])-&gt;prefix('admin')-&gt;name('admin.')-&gt;
 <blockquote class="note">
 <p>dompdf nggak bisa baca Tailwind. Harus CSS biasa, ditulis langsung di file itu.</p>
 </blockquote>
-<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin template PDF buat jenis surat lain yang lo seed tadi, minimal 3. Header sama tanda tangannya sama, yang beda cuma judul dan isi paragrafnya. Kalau capek copy-paste header, pindahin header dan CSS ke <code>resources/views/pdf/layout.blade.php</code>, terus template lain tinggal <code>@extends('pdf.layout')</code>.</p></div>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin 3 template PDF lagi. Ini murni copy-paste, nggak ada logika baru.</p></div>
+<p>Buat tiap jenis surat, ulangi langkah ini:</p>
+<ol>
+<li>Salin file <code>surat-dispensasi.blade.php</code>, tempel di folder yang sama</li>
+<li>Ganti nama file salinannya jadi persis sama dengan slug di tabel <code>letter_types</code>. Contoh: <code>surat-keterangan-aktif-kuliah.blade.php</code>. Cek slug-nya di phpMyAdmin, jangan nebak</li>
+<li>Ganti tulisan di dalam <code>&lt;div class="title"&gt;</code> jadi judul suratnya, huruf besar semua</li>
+<li>Ganti paragraf yang isinya "Diberikan dispensasi untuk..." jadi kalimat yang sesuai. Bagian <code>{{ ... }}</code> di dalamnya boleh dihapus kalau nggak kepakai</li>
+</ol>
+<p>Salah nama file, errornya <code>View [pdf.xxx] not found</code>. Itu berarti nama file lo beda sama slug di database.</p>
+<p>Kalau udah bikin 3 dan mulai kesel copy-paste header terus, itu tandanya lo siap belajar <code>@extends</code>. Nanti aja, jangan sekarang.</p>
 </section><section id="trek-1-bab-08" class="bab"><h2><span class="bab-num">08</span><span>Checklist Level 2</span></h2>
 <ul>
 <li class="check"><input type="checkbox"/><span>Tabel letter_types + relasi di letter_requests</span></li>
@@ -1125,7 +1273,32 @@ php artisan migrate --seed
 npm run dev
 </code></pre></div>
 <p>Ini juga alasan kenapa <code>vendor/</code> sama <code>.env</code> nggak ikut di-push: semuanya bisa dibikin ulang lewat enam perintah itu.</p>
-<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin file <code>README.md</code> di root project, isinya: nama project, apa fungsinya, dan enam perintah di atas sebagai langkah instalasi. File ini yang pertama dilihat orang waktu buka repo lo.</p></div></section><footer><span>Bagian ini selesai.</span><span>Juli 2026</span></footer></div></main>
+<div class="latihan"><span class="latihan-stamp">LATIHAN</span><p> - bikin file <code>README.md</code> di folder paling luar project. Salin ini, ganti bagian yang di dalam kurung siku:</p></div>
+<div class="codeblock"><span class="codelang">plaintext</span><pre><code class="language-plaintext"># Sistem Surat Akademik
+
+Website buat ngajuin surat ke bagian akademik [nama sekolah atau kampus lo].
+Dibikin pakai Laravel.
+
+## Cara Menjalankan
+
+1. Clone repo ini
+2. Jalankan perintah berikut satu per satu:
+
+   composer install
+   npm install
+   cp .env.example .env
+   php artisan key:generate
+   php artisan migrate --seed
+   npm run dev
+
+3. Buka terminal baru, jalankan php artisan serve
+4. Buka http://127.0.0.1:8000
+
+## Dibuat Oleh
+
+[nama lo]
+</code></pre></div>
+<p>File ini yang pertama dilihat orang waktu buka repo lo di GitHub. Habis dibikin, <code>git add .</code>, <code>git commit -m "Tambah README"</code>, <code>git push</code>.</p></section><footer><span>Bagian ini selesai.</span><span>Juli 2026</span></footer></div></main>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
